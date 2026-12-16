@@ -4,7 +4,7 @@ const curriculumController = require("../controller/student-curriculum.controlle
 const verifyToken = require("../middleware/auth.middleware");
 
 // الكورسات للطالب
-router.get("/courses", verifyToken, studentController.getMyCourses);
+router.get("/courses", verifyToken, studentController.getMyCourses);\nrouter.get("/subjects", verifyToken, studentController.getMySubjects);
 
 // المناهج المنشورة للطالب
 router.get("/curriculum", verifyToken, curriculumController.getMyCurriculum);
