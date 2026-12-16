@@ -38,3 +38,18 @@ exports.getExams = handle(async (req, res) => {
     { student: req.userId, id: req.params.lectureId });
   res.json(recordset);
 });
+
+
+/* The student's subject is determined by the grade, not by legacy demo courses. */
+exports.getMySubjects = handle(async (req, res) => {
+  const { recordset } = await query(
+    `SELECT sb.subject_id, sb.subject_name, sb.subject_code, g.grade_id, g.grade_name
+     FROM dbo.students s
+     INNER JOIN dbo.grades g ON g.grade_name = s.grade
+     INNER JOIN dbo.subjects sb ON sb.grade_id = g.grade_id
+     WHERE s.student_id = @student AND s.account_status = 'APPROVED'
+     ORDER BY sb.subject_name`,
+    { student: req.userId }
+  );
+  res.json(recordset);
+});
