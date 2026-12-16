@@ -59,7 +59,7 @@ function CurriculumNode({ node, progressByNode, onComplete, savingNode }) {
 }
 
 export default function StudentDashboard() {
-  const [courses, setCourses] = useState(null)
+  const [subjects, setSubjects] = useState(null)
   const [curriculum, setCurriculum] = useState(null)
   const [progress, setProgress] = useState([])
   const [err, setErr] = useState(null)
@@ -68,13 +68,13 @@ export default function StudentDashboard() {
   useEffect(() => {
     let mounted = true
     Promise.all([
-      apiFetch('/api/student/courses'),
+      apiFetch('/api/student/subjects'),
       apiFetch('/api/student/curriculum'),
       apiFetch('/api/student/progress')
     ])
       .then(([courseData, curriculumData, progressData]) => {
         if (!mounted) return
-        setCourses(courseData)
+        setSubjects(courseData)
         setCurriculum(curriculumData)
         setProgress(progressData)
       })
@@ -114,7 +114,7 @@ export default function StudentDashboard() {
     }
   }
 
-  if (err && courses === null) return <div><h3>خطأ</h3><p>{err}</p></div>
+  if (err && subjects === null) return <div><h3>خطأ</h3><p>{err}</p></div>
   if (courses === null || curriculum === null) return <div>جاري تحميل بيانات الطالب...</div>
 
   return (
@@ -122,9 +122,9 @@ export default function StudentDashboard() {
       {err && <p className="curriculum-message">{err}</p>}
 
       <section className="student-courses-section">
-        <h3>الكورسات المسجلة</h3>
-        {courses.length === 0 ? (
-          <p>لا توجد كورسات مسجلة حاليًا.</p>
+        <h3>المواد الدراسية</h3>
+        {subjects.length === 0 ? (
+          <p>لا توجد مادة دراسية مرتبطة بصفك حاليًا.</p>
         ) : (
           <ul className="student-course-list">
             {courses.map(course => (
