@@ -15,7 +15,7 @@ const parentTypes = {
   chapter: 'part'
 }
 
-const gradeThreeParents = {
+const gradeTwoParents = {\n  academic_year: null,\n  part: 'academic_year',\n  chapter: 'part',\n  lesson: 'chapter'\n}\n\nconst gradeThreeParents = {
   academic_year: null,
   unit: 'academic_year',
   chapter: 'unit',
@@ -43,7 +43,7 @@ export default function CurriculumManager({ adminKey }) {
   const [loading, setLoading] = useState(false)
 
   const types = gradeTypes[gradeId] || []
-  const rules = gradeId === '3' ? gradeThreeParents : parentTypes
+  const rules = gradeId === '3' ? gradeThreeParents : gradeId === '2' ? gradeTwoParents : parentTypes
   const requiredParent = rules[nodeType]
   const parentOptions = useMemo(
     () => requiredParent
