@@ -15,7 +15,14 @@ const parentTypes = {
   chapter: 'part'
 }
 
-const gradeTwoParents = {\n  academic_year: null,\n  part: 'academic_year',\n  chapter: 'part',\n  lesson: 'chapter'\n}\n\nconst gradeThreeParents = {
+const gradeTwoParents = {
+  academic_year: null,
+  part: 'academic_year',
+  chapter: 'part',
+  lesson: 'chapter'
+}
+
+const gradeThreeParents = {
   academic_year: null,
   unit: 'academic_year',
   chapter: 'unit',
