@@ -72,9 +72,9 @@ export default function StudentDashboard() {
       apiFetch('/api/student/curriculum'),
       apiFetch('/api/student/progress')
     ])
-      .then(([courseData, curriculumData, progressData]) => {
+      .then(([subjectData, curriculumData, progressData]) => {
         if (!mounted) return
-        setSubjects(courseData)
+        setSubjects(subjectData)
         setCurriculum(curriculumData)
         setProgress(progressData)
       })
@@ -115,7 +115,7 @@ export default function StudentDashboard() {
   }
 
   if (err && subjects === null) return <div><h3>خطأ</h3><p>{err}</p></div>
-  if (courses === null || curriculum === null) return <div>جاري تحميل بيانات الطالب...</div>
+  if (subjects === null || curriculum === null) return <div>جاري تحميل بيانات الطالب...</div>
 
   return (
     <div className="student-learning-dashboard" dir="rtl">
