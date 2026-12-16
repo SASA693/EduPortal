@@ -110,3 +110,169 @@ nav .btn{margin-left:10px}
     width: 100%;
   }
 }
+
+
+.curriculum-manager {
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.curriculum-manager > .admin-list-header {
+  align-items: flex-start;
+}
+
+.curriculum-manager select,
+.curriculum-form input,
+.curriculum-form select,
+.curriculum-form textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #111a2e;
+  color: #e6eef8;
+  font: inherit;
+}
+
+.curriculum-manager select {
+  max-width: 280px;
+}
+
+.curriculum-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+  padding: 18px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.025);
+}
+
+.curriculum-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--muted);
+}
+
+.curriculum-form label:nth-child(3),
+.curriculum-form label:nth-child(4) {
+  grid-column: 1 / -1;
+}
+
+.curriculum-form button {
+  justify-self: start;
+}
+
+.curriculum-message {
+  color: #fbbf24 !important;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.curriculum-node-list {
+  margin-top: 24px;
+}
+
+.curriculum-node-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  margin-top: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.035);
+}
+
+.curriculum-node-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.curriculum-node-row small,
+.lesson-progress-detail {
+  color: var(--muted);
+}
+
+.student-learning-dashboard {
+  display: grid;
+  gap: 26px;
+  width: 100%;
+}
+
+.student-course-list {
+  padding-right: 22px;
+}
+
+.curriculum-tree,
+.curriculum-children {
+  list-style: none;
+  padding-right: 18px;
+  margin: 12px 0;
+}
+
+.curriculum-item {
+  margin: 10px 0;
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.025);
+}
+
+.curriculum-item-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.curriculum-item-heading > div:first-child {
+  display: grid;
+  gap: 5px;
+}
+
+.curriculum-type {
+  color: #a78bfa;
+  font-size: 12px;
+}
+
+.curriculum-item p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.completed-label {
+  color: #86efac;
+  white-space: nowrap;
+}
+
+.lesson-progress-detail {
+  display: block;
+  margin-top: 8px;
+}
+
+@media(max-width:600px) {
+  .curriculum-form {
+    grid-template-columns: 1fr;
+  }
+
+  .curriculum-form label:nth-child(3),
+  .curriculum-form label:nth-child(4) {
+    grid-column: auto;
+  }
+
+  .curriculum-node-row,
+  .curriculum-item-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .curriculum-manager select {
+    max-width: none;
+  }
+}
