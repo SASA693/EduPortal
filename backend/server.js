@@ -1,4 +1,12 @@
 require("dotenv").config();
+console.log({
+  DB_SERVER: process.env.DB_SERVER,
+  DB_PORT: process.env.DB_PORT,
+  DB_INSTANCE: process.env.DB_INSTANCE,
+  DB_USER: process.env.DB_USER,
+  DB_NAME: process.env.DB_NAME,
+  hasPassword: Boolean(process.env.DB_PASSWORD)
+});
 const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");

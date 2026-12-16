@@ -32,3 +32,81 @@ nav .btn{margin-left:10px}
 }
 .auth-card{display:flex;flex-direction:column;gap:8px;min-width:280px}
 .auth-card input,.auth-card select{padding:10px;border-radius:8px;border:1px solid #334155;background:#111a2e;color:#e6eef8}
+
+.admin-dashboard {
+  width: 100%;
+  min-width: 280px;
+  color: #e6eef8;
+}
+
+.admin-dashboard h1 {
+  margin-bottom: 8px;
+}
+
+.admin-dashboard > p {
+  color: var(--muted);
+}
+
+.admin-key-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.admin-key-box input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #111a2e;
+  color: white;
+}
+
+.admin-error {
+  color: #f87171 !important;
+}
+
+.admin-list {
+  margin-top: 30px;
+}
+
+.admin-list-header,
+.student-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.student-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 16px;
+}
+
+.student-card p {
+  color: var(--muted);
+  margin: 8px 0;
+}
+
+.student-actions {
+  justify-content: flex-start;
+  margin-top: 18px;
+}
+
+.admin-dashboard .btn {
+  cursor: pointer;
+}
+
+@media(max-width:600px) {
+  .admin-dashboard {
+    min-width: 0;
+  }
+
+  .student-actions .btn {
+    width: 100%;
+  }
+}
