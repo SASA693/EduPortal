@@ -1,0 +1,34 @@
+:root{
+  --bg:#0f172a;
+  --card:#0b1220;
+  --muted:#94a3b8;
+  --accent:#7c3aed;
+  --glass: rgba(255,255,255,0.04);
+  --radius:16px;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{margin:0;background:linear-gradient(180deg,#071028 0%, #071a2b 60%);color:#e6eef8}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.header{display:flex;justify-content:space-between;align-items:center;padding:20px 32px}
+.logo{font-weight:700;font-size:20px;color:var(--accent)}
+nav .btn{margin-left:10px}
+.btn{background:transparent;border:0;padding:8px 14px;border-radius:10px;color:var(--muted);cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#00b4d8);color:white;font-weight:600}
+.btn.outline{border:1px solid rgba(255,255,255,0.06);padding:10px 16px}
+.btn.ghost{background:transparent;color:var(--muted)}
+.hero{display:flex;gap:40px;align-items:center;justify-content:center;flex:1;padding:40px}
+.hero-card{background:var(--card);padding:36px;border-radius:var(--radius);max-width:640px;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+.hero-card h1{margin:0 0 12px 0;font-size:32px}
+.hero-card p{color:var(--muted);margin:0 0 18px}
+.actions{display:flex;gap:12px}
+.hero-illustration{width:320px;height:240px;display:flex;align-items:center;justify-content:center}
+.pill{width:220px;height:120px;border-radius:28px;background:linear-gradient(90deg,#7c3aed,#00b4d8);box-shadow:0 8px 30px rgba(124,58,237,0.25)}
+.footer{padding:20px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:800px){
+  .hero{flex-direction:column;padding:24px}
+  .hero-illustration{width:100%;height:160px}
+}
+.auth-card{display:flex;flex-direction:column;gap:8px;min-width:280px}
+.auth-card input,.auth-card select{padding:10px;border-radius:8px;border:1px solid #334155;background:#111a2e;color:#e6eef8}
