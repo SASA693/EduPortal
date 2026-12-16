@@ -71,14 +71,20 @@ BEGIN
     IF COL_LENGTH(N'dbo.courses', N'subject_id') IS NULL
         ALTER TABLE dbo.courses ADD subject_id INT NULL;
 
-    UPDATE c
-    SET c.subject_id = s.subject_id
-    FROM dbo.courses AS c
-    INNER JOIN dbo.subjects AS s ON s.grade_id = c.grade_id
-    WHERE c.subject_id IS NULL;
+    /*
+      Run statements that reference the newly-added column through dynamic SQL.
+      SQL Server can compile the whole batch before the ALTER TABLE takes effect.
+    */
+    EXEC sys.sp_executesql N'
+        UPDATE c
+        SET c.subject_id = s.subject_id
+        FROM dbo.courses AS c
+        INNER JOIN dbo.subjects AS s ON s.grade_id = c.grade_id
+        WHERE c.subject_id IS NULL;';
 
-    IF EXISTS (SELECT 1 FROM dbo.courses WHERE subject_id IS NULL)
-        THROW 51001, 'Some courses could not be mapped to a subject. Check grades and subjects.', 1;
+    EXEC sys.sp_executesql N'
+        IF EXISTS (SELECT 1 FROM dbo.courses WHERE subject_id IS NULL)
+            THROW 51001, ''Some courses could not be mapped to a subject. Check grades and subjects.'', 1;';
 
     IF EXISTS (
         SELECT 1
@@ -87,21 +93,26 @@ BEGIN
           AND name = N'subject_id'
           AND is_nullable = 1
     )
-        ALTER TABLE dbo.courses ALTER COLUMN subject_id INT NOT NULL;
+        EXEC(N'ALTER TABLE dbo.courses ALTER COLUMN subject_id INT NOT NULL;');
 
     IF NOT EXISTS (
         SELECT 1 FROM sys.foreign_keys
         WHERE name = N'FK_courses_subject_grade'
     )
     BEGIN
-        ALTER TABLE dbo.courses
-        ADD CONSTRAINT FK_courses_subject_grade
-        FOREIGN KEY (subject_id, grade_id)
-        REFERENCES dbo.subjects(subject_id, grade_id);
+        EXEC(N'
+            ALTER TABLE dbo.courses
+            ADD CONSTRAINT FK_courses_subject_grade
+            FOREIGN KEY (subject_id, grade_id)
+            REFERENCES dbo.subjects(subject_id, grade_id);');
     END;
 
-    CREATE INDEX IX_courses_subject_id
-        ON dbo.courses(subject_id);
+    IF NOT EXISTS (
+        SELECT 1 FROM sys.indexes
+        WHERE object_id = OBJECT_ID(N'dbo.courses')
+          AND name = N'IX_courses_subject_id'
+    )
+        EXEC(N'CREATE INDEX IX_courses_subject_id ON dbo.courses(subject_id);')
 
     /*
       Flexible curriculum tree:
