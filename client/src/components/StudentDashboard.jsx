@@ -10,7 +10,7 @@ const labels = {
   lesson: 'الدرس'
 }
 
-function CurriculumNode({ node, progressByNode, onComplete }) {
+function CurriculumNode({ node, progressByNode, onComplete, savingNode }) {
   const progress = progressByNode[node.node_id]
   const completed = progress?.status === 'COMPLETED'
 
@@ -27,8 +27,8 @@ function CurriculumNode({ node, progressByNode, onComplete }) {
             {completed ? (
               <span className="completed-label">تم إكمال الدرس</span>
             ) : (
-              <button className="btn outline" type="button" onClick={() => onComplete(node, progress)}>
-                تحديد كمكتمل
+              <button className="btn outline" type="button" disabled={savingNode === node.node_id} onClick={() => onComplete(node, progress)}>
+                {savingNode === node.node_id ? 'جاري الحفظ...' : 'تحديد كمكتمل'}
               </button>
             )}
           </div>
@@ -49,6 +49,7 @@ function CurriculumNode({ node, progressByNode, onComplete }) {
               node={child}
               progressByNode={progressByNode}
               onComplete={onComplete}
+              savingNode={savingNode}
             />
           ))}
         </ul>
@@ -145,6 +146,7 @@ export default function StudentDashboard() {
                 node={node}
                 progressByNode={progressByNode}
                 onComplete={markComplete}
+                savingNode={savingNode}
               />
             ))}
           </ul>
