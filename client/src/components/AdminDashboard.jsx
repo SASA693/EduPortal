@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react'
+import CurriculumManager from './CurriculumManager'
 
 export default function AdminDashboard() {
   const [adminKey, setAdminKey] = useState('')
@@ -135,6 +136,8 @@ export default function AdminDashboard() {
           )}
         </section>
       )}
+
+      {connected && <CurriculumManager adminKey={adminKey} />}
     </div>
   )
 }
